@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneFinder — Find Your Perfect Smartphone</title>
+  <style>
+    :root {
+      /* Default Dark Theme */
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #232d45;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --option-bg: rgba(255, 255, 255, 0.03);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-text: #e2e8f0;
+      --price-text: #cbd5e1;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      --amazon: #ff9900;
+      --amazon-hover: #e68a00;
+    }
+
+    /* Light Theme Overrides */
+    body.light-mode {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.08);
+      --option-bg: #f8fafc;
+      --pill-bg: #e2e8f0;
+      --pill-text: #1e293b;
+      --price-text: #334155;
+      --shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Top-Left Logo & Top-Right Controls */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .theme-btn {
+      background: var(--option-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    h1 { font-size: 1.65rem; margin-bottom: 0.45rem; line-height: 1.2; }
+    p.subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.6rem; }
+
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    button.option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem 1.2rem;
+      background: var(--option-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.option-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .result-card {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin: 1rem 0;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+    }
+
+    .phone-name { font-size: 1.45rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .phone-price { font-size: 0.95rem; font-weight: 600; color: var(--price-text); margin-bottom: 0.7rem; }
+    .phone-specs { font-size: 0.88rem; color: var(--muted); line-height: 1.55; margin-bottom: 1.2rem; }
+
+    .amazon-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.85rem;
+      background: var(--amazon);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .amazon-btn:hover { background: var(--amazon-hover); }
+
+    .runner-up {
+      background: var(--option-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .runner-info h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 0.15rem; }
+    .runner-info p { font-size: 0.8rem; color: var(--muted); }
+
+    .runner-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--amazon);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .runner-link:hover { text-decoration: underline; }
+
+    .restart-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .restart-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer-creator {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-creator span { color: var(--accent); }
+
+    .footer-main {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .footer-main span { color: var(--amazon); }
+
+    .footer-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      opacity: 0.8;
+      margin-top: 0.35rem;
+      line-height: 1.4;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Left Logo & Top Right Theme Switcher -->
+    <header class="navbar">
+      <a href="#" class="brand" onclick="startQuiz(); return false;">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <div class="brand-name">Phone<span>Finder</span></div>
+      </a>
+      <div class="nav-actions">
+        <span class="badge">2026 Edition</span>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()" title="Switch Dark / Light Theme">☀️</button>
+      </div>
+    </header>
+
+    <h1>Find your next phone in 30 seconds.</h1>
+    <p class="subtitle">Smart recommendations from ₹15,000 up to ₹2,00,000 Foldables.</p>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen">
+      <div class="step-meta">
+        <span id="step-label">Question 1</span>
+        <span id="step-percent">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+      <div class="question-text" id="question">Loading...</div>
+      <div class="options" id="options"></div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="hidden">
+      <p style="color: var(--muted); font-size: 0.9rem;">🏆 #1 Best Match For You:</p>
+      <div class="result-card">
+        <div class="tag-row" id="res-tags"></div>
+        <div class="phone-name" id="res-name"></div>
+        <div class="phone-price" id="res-price"></div>
+        <div class="phone-specs" id="res-specs"></div>
+        <a id="amazon-link" href="#" target="_blank" rel="noopener noreferrer nofollow sponsored" class="amazon-btn">
+          Check Price on Amazon ↗
+        </a>
+      </div>
+
+      <!-- Runner Up -->
+      <div id="runner-up-box" class="runner-up hidden">
+        <div class="runner-info">
+          <div style="font-size: 0.72rem; color: var(--accent); font-weight: 700; margin-bottom: 0.15rem;">STRONG ALTERNATIVE</div>
+          <h4 id="runner-name"></h4>
+          <p id="runner-price"></p>
+        </div>
+        <a id="runner-link" href="#" target="_blank" rel="noopener noreferrer nofollow sponsored" class="runner-link">
+          Amazon ↗
+        </a>
+      </div>
+
+      <button class="restart-btn" onclick="startQuiz()">Retake Quiz</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-creator">Created by <span>Rishabh Chaudhary</span> • 15 yr old</div>
+      <div class="footer-main">IN ASSOCIATION WITH <span>AMAZON</span></div>
+      <div class="footer-sub">As an Amazon Associate I earn from qualifying purchases.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Put your parent's Amazon India Associate Tag here (e.g., "phonefinder-21")
+    const AMAZON_TAG = "YOUR_TAG-21";
+
+    // Dark / Light Theme Logic
+    function applySavedTheme() {
+      const saved = localStorage.getItem("phonefinder-theme");
+      const btn = document.getElementById("theme-toggle");
+      if (saved === "light") {
+        document.body.classList.add("light-mode");
+        btn.innerText = "🌙";
+      } else {
+        document.body.classList.remove("light-mode");
+        btn.innerText = "☀️";
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      localStorage.setItem("phonefinder-theme", isLight ? "light" : "dark");
+      document.getElementById("theme-toggle").innerText = isLight ? "🌙" : "☀️";
+    }
+
+    function buildAmazonLink(searchQuery) {
+      return `https://www.amazon.in/s?k=${encodeURIComponent(searchQuery)}&tag=${AMAZON_TAG}`;
+    }
+
+    // Complete 2026 India Smartphone Database (Under ₹25k up to ₹2 Lakh Foldables)
+    const phones = [
+      // --- UNDER ₹25,000 (ANDROID) ---
+      {
+        name: "Motorola Edge 60 Fusion",
+        price: "₹20,900",
+        budget: "budget",
+        os: "android",
+        form: "large",
+        priority: "camera",
+        charging: "fast",
+        specs: "50MP Sony LYTIA Camera • 6.67\" P-OLED 120Hz • Dimensity 7400 • 5500mAh + 68W"
+      },
+      {
+        name: "Realme P4 Power",
+        price: "₹22,999",
+        budget: "budget",
+        os: "android",
+        form: "large",
+        priority: "battery",
+        charging: "fast",
+        specs: "Massive 10,000mAh Battery • 80W SuperVOOC • Dimensity 7400 Ultra • 6.8\" AMOLED"
+      },
+      {
+        name: "OPPO K14 5G",
+        price: "₹19,999",
+        budget: "budget",
+        os: "android",
+        form: "large",
+        priority: "gaming",
+        charging: "fast",
+        specs: "High-FPS Gaming Tuning • 120Hz Display • 7000mAh Battery • 45W Fast Charging"
+      },
+      {
+        name: "Moto G96 5G",
+        price: "₹18,499",
+        budget: "budget",
+        os: "android",
+        form: "compact",
+        priority: "camera",
+        charging: "balanced",
+        specs: "50MP OIS Camera with 4K Video • Clean Android UI • Lightweight & Easy One-Handed Grip"
+      },
+
+      // --- ₹25,000 – ₹45,000 (ANDROID) ---
+      {
+        name: "OnePlus Nord 6",
+        price: "₹32,999",
+        budget: "mid",
+        os: "android",
+        form: "large",
+        priority: "gaming",
+        charging: "fast",
+        specs: "Snapdragon 8s Gen 4 • 165Hz AMOLED • 9000mAh Battery • 80W Fast Charging"
+      },
+      {
+        name: "Motorola Edge 60 Pro",
+        price: "₹29,999",
+        budget: "mid",
+        os: "android",
+        form: "large",
+        priority: "camera",
+        charging: "fast",
+        specs: "50MP + 50MP + 10MP Telephoto Triple Camera • Dimensity 8350 Extreme • 6000mAh + 90W"
+      },
+      {
+        name: "Xiaomi Redmi Turbo 5",
+        price: "₹34,999",
+        budget: "mid",
+        os: "android",
+        form: "large",
+        priority: "battery",
+        charging: "fast",
+        specs: "Flagship-Killer Chipset • Ultra-Fast HyperCharge • Massive Battery • 1.5K 120Hz OLED"
+      },
+      {
+        name: "Samsung Galaxy S23 FE",
+        price: "₹39,999",
+        budget: "mid",
+        os: "android",
+        form: "compact",
+        priority: "camera",
+        charging: "balanced",
+        specs: "6.4\" Dynamic AMOLED 2X • Flagship Pro-Grade Camera • IP68 Water Resistance • Wireless Charging"
+      },
+
+      // --- ₹45,000 – ₹90,000 (iOS & ANDROID) ---
+      {
+        name: "Apple iPhone 17",
+        price: "₹82,900",
+        budget: "premium",
+        os: "ios",
+        form: "compact",
+        priority: "camera",
+        charging: "balanced",
+        specs: "Apple A19 Chip • 6.3\" Super Retina XDR OLED • 48MP Dual Fusion Camera • 40W Fast Charge"
+      },
+      {
+        name: "Apple iPhone 16",
+        price: "₹69,900",
+        budget: "premium",
+        os: "ios",
+        form: "compact",
+        priority: "gaming",
+        charging: "balanced",
+        specs: "Apple A18 Chip • Action Button & Camera Control • 6.1\" Super Retina XDR • iOS Ecosystem"
+      },
+      {
+        name: "Apple iPhone 15",
+        price: "₹59,900",
+        budget: "premium",
+        os: "ios",
+        form: "compact",
+        priority: "battery",
+        charging: "balanced",
+        specs: "48MP Main Camera • Dynamic Island • USB-C • Best Value Entry into Apple iOS"
+      },
+      {
+        name: "Google Pixel 11",
+        price: "₹74,850",
+        budget: "premium",
+        os: "android",
+        form: "compact",
+        priority: "camera",
+        charging: "balanced",
+        specs: "Google Tensor G6 • 6.3\" Compact OLED • Industry-Leading AI Photography • 7 Yrs OS Updates"
+      },
+      {
+        name: "Motorola Signature",
+        price: "₹69,350",
+        budget: "premium",
+        os: "android",
+        form: "large",
+        priority: "gaming",
+        charging: "fast",
+        specs: "Snapdragon 8 Gen 5 (3M+ AnTuTu) • Triple 50MP Cameras • 6.8\" AMOLED • 90W TurboPower"
+      },
+      {
+        name: "OPPO Find X9",
+        price: "₹78,890",
+        budget: "premium",
+        os: "android",
+        form: "large",
+        priority: "battery",
+        charging: "fast",
+        specs: "Dimensity 9500 • Huge 7025mAh Battery • 80W SuperVOOC • Hasselblad Quad-Camera System"
+      },
+
+      // --- ₹90,000 – ₹2,00,000 (ULTRA FLAGSHIPS & FOLDABLES) ---
+      {
+        name: "Apple iPhone 18 Pro",
+        price: "₹1,64,900",
+        budget: "ultra",
+        os: "ios",
+        form: "compact",
+        priority: "camera",
+        charging: "balanced",
+        specs: "Apple A20 Pro • 6.3\" ProMotion XDR • Triple 48MP Pro Camera System • 60W Fast Charging"
+      },
+      {
+        name: "Apple iPhone 18 Pro Max",
+        price: "₹1,79,900",
+        budget: "ultra",
+        os: "ios",
+        form: "large",
+        priority: "battery",
+        charging: "balanced",
+        specs: "Apple A20 Pro • Massive 6.9\" ProMotion Display • 5391mAh Best-Ever iPhone Battery • 60W"
+      },
+      {
+        name: "Samsung Galaxy Z Fold 8 Ultra",
+        price: "₹1,99,999",
+        budget: "ultra",
+        os: "android",
+        form: "fold",
+        priority: "camera",
+        charging: "fast",
+        specs: "8.0\" Unfolded Dynamic AMOLED 2X • 200MP Flagship Camera • Snapdragon 8 Elite Gen 5 • 5000mAh"
+      },
+      {
+        name: "Samsung Galaxy Z Fold 8",
+        price: "₹1,79,000",
+        budget: "ultra",
+        os: "android",
+        form: "fold",
+        priority: "gaming",
+        charging: "balanced",
+        specs: "7.61\" Tablet-Style Foldable Display • Snapdragon 8 Elite Gen 5 • Ultimate Multitasking"
+      },
+      {
+        name: "Motorola Razr 60 Ultra",
+        price: "₹94,990",
+        budget: "ultra",
+        os: "android",
+        form: "fold",
+        priority: "battery",
+        charging: "fast",
+        specs: "Iconic Pocket Flip Foldable • Giant Functional Cover Screen • Flagship Snapdragon Speed"
+      },
+      {
+        name: "Vivo X500 Pro",
+        price: "₹99,999",
+        budget: "ultra",
+        os: "android",
+        form: "large",
+        priority: "camera",
+        charging: "fast",
+        specs: "ZEISS 50MP + 50MP + 64MP Periscope Camera • 8K Video • Dimensity 9600 Pro • 144Hz AMOLED"
+      },
+      {
+        name: "OPPO Find X10 Pro Max",
+        price: "₹1,99,999",
+        budget: "ultra",
+        os: "android",
+        form: "large",
+        priority: "gaming",
+        charging: "fast",
+        specs: "Dimensity 9600 Pro • Native 144fps Gaming • Giant 8000mAh Battery • 80W SuperVOOC"
+      }
+    ];
+
+    const allQuestions = [
+      {
+        id: "budget",
+        text: "1. What is your maximum budget?",
+        options: [
+          { label: "Under ₹25,000 (Best Value & Daily Drivers)", value: "budget" },
+          { label: "₹25,000 – ₹45,000 (Mid-Range Powerhouses)", value: "mid" },
+          { label: "₹45,000 – ₹90,000 (Premium Flagships & iPhones)", value: "premium" },
+          { label: "₹90,000 – ₹2,00,000 (Pro Max, Ultra & Foldables)", value: "ultra" }
+        ]
+      },
+      {
+        id: "os",
+        text: "2. Which software ecosystem do you want?",
+        condition: (ans) => ans.budget === "premium" || ans.budget === "ultra",
+        options: [
+          { label: "🍎 iOS (Apple iPhone)", value: "ios" },
+          { label: "🤖 Android (Samsung, OnePlus, Pixel, Vivo, Moto)", value: "android" }
+        ]
+      },
+      {
+        id: "form",
+        text: "Which phone style & size do you prefer?",
+        options: [
+          { label: "📱 Compact & Lightweight (Easy one-hand use)", value: "compact" },
+          { label: "🖥️ Big & Immersive Screen (Movies & Gaming)", value: "large" },
+          { label: "📖 Foldable / Flip Phone (Next-gen folding screen)", value: "fold" }
+        ]
+      },
+      {
+        id: "priority",
+        text: "What is your #1 priority?",
+        options: [
+          { label: "📸 Pro Camera, Portraits & 4K/8K Video", value: "camera" },
+          { label: "🎮 Heavy Gaming & Max Processor Speed", value: "gaming" },
+          { label: "🔋 Multi-Day Battery Life", value: "battery" }
+        ]
+      },
+      {
+        id: "charging",
+        text: "What matters more in daily use?",
+        options: [
+          { label: "⚡ Super-Fast Charging (0 to 100% in ~35 mins)", value: "fast" },
+          { label: "✨ Clean Software, Wireless Charging & Long Updates", value: "balanced" }
+        ]
+      }
+    ];
+
+    let activeQuestions = [];
+    let currentStep = 0;
+    let userAnswers = {};
+
+    function buildActiveQuestions() {
+      activeQuestions = allQuestions.filter(q => !q.condition || q.condition(userAnswers));
+    }
+
+    function startQuiz() {
+      currentStep = 0;
+      userAnswers = {};
+      buildActiveQuestions();
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      buildActiveQuestions();
+      const q = activeQuestions[currentStep];
+      const total = activeQuestions.length;
+      const pct = Math.round((currentStep / total) * 100);
+
+      document.getElementById("step-label").innerText = `Question ${currentStep + 1} of ${total}`;
+      document.getElementById("step-percent").innerText = `${pct}%`;
+      document.getElementById("progress").style.width = `${pct}%`;
+
+      const cleanTitle = q.text.replace(/^\d+\.\s*/, "");
+      document.getElementById("question").innerText = `${currentStep + 1}. ${cleanTitle}`;
+
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+
+      q.options.forEach(opt => {
+        if (opt.value === "fold" && (userAnswers.budget === "budget" || userAnswers.budget === "mid")) {
+          return;
+        }
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt.label;
+        btn.onclick = () => selectOption(q.id, opt.value);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function selectOption(key, value) {
+      userAnswers[key] = value;
+
+      if (key === "budget" && (value === "budget" || value === "mid")) {
+        userAnswers.os = "android";
+      }
+
+      buildActiveQuestions();
+      currentStep++;
+
+      if (currentStep < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("progress").style.width = "100%";
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      const scored = phones.map(phone => {
+        let score = 0;
+        if (phone.budget === userAnswers.budget) score += 50;
+        if (phone.os === userAnswers.os) score += 40;
+        if (phone.form === userAnswers.form) score += 25;
+        if (phone.priority === userAnswers.priority) score += 20;
+        if (phone.charging === userAnswers.charging) score += 10;
+        return { ...phone, score };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+
+      const best = scored[0];
+      const runnerUp = scored.find(p => p.name !== best.name && p.os === userAnswers.os);
+
+      document.getElementById("res-tags").innerHTML = `
+        <span class="pill">${best.os === "ios" ? "🍎 iOS" : "🤖 Android"}</span>
+        <span class="pill">${best.form === "fold" ? "📖 Foldable" : best.form === "compact" ? "📱 Compact" : "🖥️ Big Screen"}</span>
+      `;
+      document.getElementById("res-name").innerText = best.name;
+      document.getElementById("res-price").innerText = best.price;
+      document.getElementById("res-specs").innerText = best.specs;
+      document.getElementById("amazon-link").href = buildAmazonLink(best.name);
+
+      const runnerBox = document.getElementById("runner-up-box");
+      if (runnerUp) {
+        runnerBox.classList.remove("hidden");
+        document.getElementById("runner-name").innerText = runnerUp.name;
+        document.getElementById("runner-price").innerText = `${runnerUp.price} • ${runnerUp.specs.split("•")[0]}`;
+        document.getElementById("runner-link").href = buildAmazonLink(runnerUp.name);
+      } else {
+        runnerBox.classList.add("hidden");
+      }
+    }
+
+    applySavedTheme();
+    startQuiz();
+  </script>
+</body>
+</html>
