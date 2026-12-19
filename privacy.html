@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — PhoneFinder</title>
+  <style>
+    :root { --bg:#0b0f19; --card:#131a2a; --border:#232d45; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
+    body.light-mode { --bg:#f1f5f9; --card:#ffffff; --border:#cbd5e1; --text:#0f172a; --muted:#475569; --accent:#0284c7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:2rem 1rem; }
+    .wrap { max-width:720px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; }
+    h1, h2 { color:var(--accent); margin:1.1rem 0 0.5rem; }
+    h1 { margin-top:0; }
+    p { color:var(--muted); margin-bottom:0.85rem; }
+    a { color:var(--accent); text-decoration:none; }
+    .nav { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; font-size:0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: December 2026.</p>
+    <h2>Information We Collect</h2>
+    <p>Quiz answers are processed in your browser to generate recommendations. We do not ask for passwords or payment card details on this site.</p>
+    <h2>Cookies & Advertising</h2>
+    <p>When Google AdSense is active, third-party vendors (including Google) may use cookies to serve ads based on prior visits to this or other websites. You can manage ad personalization in your Google Ads Settings.</p>
+    <h2>Affiliate Links</h2>
+    <p>Outbound product links may include affiliate tracking parameters (such as Amazon Associates) to attribute qualifying purchases.</p>
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </div>
+  <script>
+    if (localStorage.getItem('pf_theme') === 'light') document.body.classList.add('light-mode');
+  </script>
+</body>
+</html>
