@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneFinder – Find Best Phone For You in 30 Sec</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #8bb8ff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Background Video */
+    .bg-video {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: -2;
+      opacity: 0.35; /* Keeps text super easy to read */
+    }
+
+    /* Blue Tint Overlay (matches your blueprint) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(139, 184, 255, 0.78), rgba(100, 155, 255, 0.72));
+      z-index: -1;
+    }
+
+    /* Main Hero Section */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      max-width: 780px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+      margin-bottom: 2.5rem;
+    }
+
+    .highlight-red {
+      color: #f01818;
+      display: inline-block;
+      margin-left: 0.25rem;
+    }
+
+    /* Yellow-bordered START Button */
+    .start-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 240px;
+      padding: 1.15rem 3.5rem;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #16a34a;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 5px solid #fff200;
+      border-radius: 28px;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      background-color: #fff200;
+      color: #15803d;
+      box-shadow: 0 10px 25px rgba(255, 242, 0, 0.35);
+    }
+
+    .start-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* Footer Links */
+    footer {
+      width: 100%;
+      padding: 1.5rem 1.25rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(1.5rem, 6vw, 4.5rem);
+    }
+
+    footer a {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      font-weight: 700;
+      color: #16a34a;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    footer a:hover {
+      opacity: 0.75;
+      transform: translateY(-1px);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Video (place bg-video.mp4 in the same folder) -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="bg-video.mp4" type="video/mp4" />
+  </video>
+  <div class="overlay"></div>
+
+  <main>
+    <h1>
+      Find Best phone for you in
+      <span class="highlight-red">30 sec</span>
+    </h1>
+
+    <!-- Points to your untouched main website (renamed to quiz.html) -->
+    <a href="quiz.html" class="start-btn">START</a>
+  </main>
+
+  <footer>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="about.html">About Us</a>
+  </footer>
+</body>
+</html>
