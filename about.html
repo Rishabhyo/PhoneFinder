@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — PhoneFinder</title>
+  <style>
+    :root { --bg:#0b0f19; --card:#131a2a; --border:#232d45; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
+    body.light-mode { --bg:#f1f5f9; --card:#ffffff; --border:#cbd5e1; --text:#0f172a; --muted:#475569; --accent:#0284c7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:2rem 1rem; }
+    .wrap { max-width:720px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; }
+    h1 { color:var(--accent); margin-bottom:1rem; }
+    p { color:var(--muted); margin-bottom:1rem; }
+    a { color:var(--accent); text-decoration:none; }
+    .nav { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; font-size:0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>About PhoneFinder</h1>
+    <p>PhoneFinder is a fast, 30-second smartphone recommendation quiz built to cut through spec-sheet noise and help buyers narrow down phones that fit their real budget and daily needs.</p>
+    <p>We compare trade-offs like display, battery, gaming/performance, and cameras so you can pick a shortlist before opening a store tab.</p>
+    <p><strong>Affiliate Disclosure:</strong> PhoneFinder participates in affiliate programs, including Amazon Associates. If you buy through a link, we may earn a commission at no extra cost to you.</p>
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="quiz.html">Take Quiz</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </div>
+  <script>
+    if (localStorage.getItem('pf_theme') === 'light') document.body.classList.add('light-mode');
+  </script>
+</body>
+</html>
