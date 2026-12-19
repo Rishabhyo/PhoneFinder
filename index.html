@@ -3,160 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhoneFinder – Find Best Phone For You in 30 Sec</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <title>PhoneFinder — Find the Best Phone in 30 Seconds</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #232d45;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --amazon: #ff9900;
+      --amazon-hover: #e68a00;
     }
-
+    body.light-mode {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Poppins', sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      background-color: #8bb8ff;
+      color: var(--text);
+      background: var(--bg);
       position: relative;
       overflow-x: hidden;
     }
-
-    /* Subtle Background Video */
     .bg-video {
       position: fixed;
-      top: 50%;
-      left: 50%;
-      min-width: 100%;
-      min-height: 100%;
-      width: auto;
-      height: auto;
-      transform: translate(-50%, -50%);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       z-index: -2;
-      opacity: 1; /* Keeps text super easy to read */
+      opacity: 1;
     }
-
-    /* Blue Tint Overlay (matches your blueprint) */
     .overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, rgba(139, 184, 255, 0.25), rgba(100, 155, 255, 0.2));
+      background: linear-gradient(180deg, rgba(11, 15, 25, 0.55), rgba(11, 15, 25, 0.78));
       z-index: -1;
     }
-
-    /* Main Hero Section */
+    body.light-mode .overlay {
+      background: linear-gradient(180deg, rgba(241, 245, 249, 0.65), rgba(241, 245, 249, 0.85));
+    }
+    header {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
     main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+      max-width: 680px;
+      width: 100%;
+      margin: auto;
       padding: 2rem 1.5rem;
-      max-width: 780px;
-      width: 100%;
+      text-align: center;
     }
-
+    .hero-card {
+      background: color-mix(in srgb, var(--card) 86%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 1.75rem;
+      backdrop-filter: blur(8px);
+    }
     h1 {
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.2;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
-      margin-bottom: 2.5rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
     }
-
-    .highlight-red {
-      color: #f01818;
+    h1 span { color: var(--accent); }
+    p.sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+    .cta {
       display: inline-block;
-      margin-left: 0.25rem;
-    }
-
-    /* Yellow-bordered START Button */
-    .start-btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      min-width: 240px;
-      padding: 1.15rem 3.5rem;
-      font-size: clamp(1.4rem, 3vw, 2rem);
+      background: var(--amazon);
+      color: #0b0f19;
       font-weight: 800;
-      letter-spacing: 1px;
-      color: #16a34a;
-      background-color: rgba(255, 255, 255, 0.18);
-      border: 5px solid #fff200;
-      border-radius: 28px;
       text-decoration: none;
-      backdrop-filter: blur(4px);
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 0.95rem 2.2rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
-
-    .start-btn:hover {
-      transform: translateY(-3px) scale(1.03);
-      background-color: #fff200;
-      color: #15803d;
-      box-shadow: 0 10px 25px rgba(255, 242, 0, 0.35);
-    }
-
-    .start-btn:active {
-      transform: translateY(0) scale(0.99);
-    }
-
-    /* Footer Links */
+    .cta:hover { background: var(--amazon-hover); transform: translateY(-1px); }
     footer {
+      max-width: 960px;
       width: 100%;
-      padding: 1.5rem 1.25rem 2rem;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer nav {
       display: flex;
       justify-content: center;
-      align-items: center;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      gap: clamp(1.5rem, 6vw, 4.5rem);
+      margin-bottom: 0.6rem;
     }
-
-    footer a {
-      font-size: clamp(0.95rem, 2vw, 1.15rem);
-      font-weight: 700;
-      color: #16a34a;
-      text-decoration: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    footer a:hover {
-      opacity: 0.75;
-      transform: translateY(-1px);
-      text-decoration: underline;
-    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <!-- Background Video (place bg-video.mp4 in the same folder) -->
   <video class="bg-video" autoplay muted loop playsinline>
     <source src="bg-video.mp4" type="video/mp4" />
   </video>
   <div class="overlay"></div>
 
-  <main>
-    <h1>
-      Find Best phone for you in
-      <span class="highlight-red">30 sec</span>
-    </h1>
+  <header>
+    <a class="brand" href="index.html">PhoneFinder</a>
+    <button class="theme-btn" id="themeToggle" type="button">Light Mode</button>
+  </header>
 
-    <!-- Points to your untouched main website (renamed to quiz.html) -->
-    <a href="quiz.html" class="start-btn">START</a>
+  <main>
+    <section class="hero-card">
+      <h1>Find the right phone in <span>30 seconds</span></h1>
+      <p class="sub">Answer a few quick questions on budget, camera, and performance—no sponsored fluff.</p>
+      <a class="cta" href="quiz.html">Start Quiz</a>
+    </section>
   </main>
 
   <footer>
-    <a href="contact.html">Contact Us</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="about.html">About Us</a>
+    <nav>
+      <a href="about.html">About Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <p>As an Amazon Associate, we may earn from qualifying purchases.</p>
   </footer>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('pf_theme');
+    if (saved === 'light') {
+      document.body.classList.add('light-mode');
+      btn.textContent = 'Dark Mode';
+    }
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      localStorage.setItem('pf_theme', isLight ? 'light' : 'dark');
+      btn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+    });
+  </script>
 </body>
 </html>
